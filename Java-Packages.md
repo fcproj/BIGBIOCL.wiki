@@ -26,5 +26,28 @@ The application requires 3 command line arguments:
 * MappingGenesCPG: Produce a CSV (comma separated) mapping CpGs to Genes.
 
 
-### experiments
-* 
+### it.cnr.camur.experiments
+* **Classifier_Iterat_RandomForest**: one of the pricipal components of BIGBIOCL. It implements a Random Forest classifier adopting the [Camur](http://dmb.iasi.cnr.it/camur.php) approach: an iterative algorithm with feature deletion. It removes all features of previous iterations, storing sub-iterations in a specific folder named after the iteration number. In each sub-iteration folder, the list of extracted features (using the Spark naming convention) in the current iteration and F-measure are provided. The algorithm stops when a minimum F-measure or a maximum number of iterations is reached. The main output is a CSV of features extracted from all iterations: we have features named after Spark convention, original features' names (CpG dinucleotides), and genes. Global statistics are provided.
+  
+The application requires:
+    * maxNumberOfIterations: stopping condition in case minFMeasure is not reached
+    * minFMeasure: main stopping condition
+    * maxDepth: random forest parameter
+    * maxBins: random forest parameter
+    * number of trees: random forest parameter
+    * dataPath: the input CSV file
+    * output directory path
+    * mappingFile features2cpg: CSV comma separated that maps features named after Spark naming convention to column labels in the original CSV (this file can be created using CSVExtractHeader application)
+    * mappingFile cpg2genes: CSV comma separated that maps CpG to genes (this file can be created using MappingGenesCPG application, which requires a BED file)
+  
+  The input dataset is a CSV file (comma separated): 
+    * the header is skipped: the algorithm starts from the second row 
+    * the first column is skipped (in our data, it contains the code of the tissue)
+    * the last column is the category
+    * features are Double values in any range
+
+* **Classifier_RandomForest**
+
+* **Classifier_DecisionTree**
+
+* **FeatureSelection_ChiSquared_Zero_One**
