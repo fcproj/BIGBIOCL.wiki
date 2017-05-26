@@ -14,14 +14,19 @@ Once you produce the JAR file (e.g. "camur-0.0.1-SNAPSHOT.jar"), you can execute
 ### Description of Java Packages ###
 [See the wiki page](https://github.com/fcproj/BIGBIOCL/wiki/Java-Packages)
 
-### Examples of Comands with arguments ###
+### Examples of Commands with arguments ###
 
 * Translate Spark model to tree string  
 *java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar:/usr/local/spark-2.1.0-bin-hadoop2.7/jars/\*" it.cnr.camur.support.TranslateRFModel /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/forest.txt /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features*
 
+
+* Extract first N columns, plus first and last  
+*java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar" it.cnr.camur.data_preparation.ExtractNFeatures 10 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/DNAMeth_first10.csv*
+
 * Merge list of extracted features  
 *cat /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/9/features/mergedFeatures.txt /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features/features.txt > /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features/mergedFeatures.txt*
 
+#### Spark Jobs in Standalone Mode ####
 * Submit Random Forest job  
 *spark-submit --class "it.cnr.camur.experiments.Classifier_RandomForest" --conf "spark.driver.memory=12g" --master local[7] /home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar 5 16 5 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/11 /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features/mergedFeatures.txt 2>&1 > ./log &*
 
@@ -33,6 +38,3 @@ Once you produce the JAR file (e.g. "camur-0.0.1-SNAPSHOT.jar"), you can execute
 
 * Chi Feature Selection: [0,1] features, as CpG islands  
 *spark-submit --class "it.cnr.camur.experiments.FeatureSelection_ChiSquared_Zero_One" --conf "spark.driver.memory=12g" --master local[7] /home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar 5 16 false /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/20 /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/cpg2genes.csv 2>&1 > ./log &*
-
-* Extract first N columns, plus first and last  
-*java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar" it.cnr.camur.data_preparation.ExtractNFeatures 10 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/DNAMeth_first10.csv*
