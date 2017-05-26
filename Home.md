@@ -9,7 +9,7 @@ This repository contains code that can be executed on Apache Spark (in standalon
 
 ### How do I get set up? ###
 
-Once you produce the JAR file (e.g. "camur-0.0.1-SNAPSHOT.jar"), you can execute various JAVA applications using the "java" command or submitting the JAR to a Spark environment ("spark-submit" command). In order to submit machine learning jobs, Spark must be already installed on your machine.
+Once you produce the JAR file (e.g. "camur-0.0.1-SNAPSHOT.jar"), you can execute various JAVA applications using the "java" command or submitting the JAR to a Spark environment ("spark-submit" command). In order to submit machine learning jobs, Spark must be already installed on your machine; then, you can execute Spark in standalone mode or on top of a Yarn cluster.
 
 ### Description of Java Packages ###
 [See the wiki page](https://github.com/fcproj/BIGBIOCL/wiki/Java-Packages)
