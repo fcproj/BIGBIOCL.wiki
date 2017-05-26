@@ -1,5 +1,3 @@
-# README #
-
 This project supports a study to adopt big data solutions and machine learning techniques to the analysis of large DNA-methylation datasets of various diseases, like Breast Cancer. Starting from a large DNA-methylation dataset, whose rows are labeled as 'normal' or 'tumor', our goal is to extract a set of candidate genes that may play a role in the disease. Candidate genes are extracted considering the CpG locations that appear in the computed classification models. This package can be applied to similar research, or to other datasets compatible with application requirements.
   
 ### What is the research about? ###
@@ -14,19 +12,7 @@ This repository contains code that can be executed on Apache Spark (in standalon
 Once you produce the JAR file (e.g. "camur-0.0.1-SNAPSHOT.jar"), you can execute various JAVA applications using the "java" command or submitting the JAR to a Spark environment ("spark-submit" command). In order to submit machine learning jobs, Spark must be already installed on your machine.
 
 ### Description of Java Packages ###
-
-##### support
-* LoadModel: Load a MLlib decision tree or a random forest model and write its debug string to a file. (Spark Required!)
-* TranslateRFModel: Given the MLlib Random Forest debug string and a mapping file Spark_Features -> Experiment_Features, extracts the list of Experiment Features (i.e. CpG dinuclotides) from the random forest debug string. In fact, MLlib renames features as "feature N", where N is an integer from 0 to the number of features minus one. This application returns a file with the list of features named after MLlib naming convention, and using the original feature labels.
-* TranslateListFeatures2genes: Produce a CSV file mapping: MLlib feature name -> original feature name (e.g. CpG dinuclotides) -> gene name
-
-##### data_preparation
-* ExtractNFeatures: Extract first N features from CSV (comma separated). It adds the first and the last column. The header is maintained.
-* CSVExtractHeader: It allows two things: (1) Produce a CSV file mapping Spark MLlib feature labels to original feature labels, and (2) Extract in a TEXT file the first column of features (the second column of the input CSV file) (Spark is required)
-* MappingGenesCPG: Produce a CSV (comma separated) mapping CpGs to Genes.
-
-##### experiments
-* 
+[See the wiki page](https://github.com/fcproj/BIGBIOCL/wiki/Java-Packages)
 
 ### Examples of Comands with arguments ###
 
