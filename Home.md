@@ -9,7 +9,7 @@ This repository contains JAVA code that can be executed on Apache Spark (Local m
 
 ### How do I get set up? ###
 
-Once you produce the JAR file (e.g. "camur-0.0.1-SNAPSHOT.jar"), you can execute some JAVA applications using the "java" command, or you can submit the JAR to a Spark environment ("spark-submit" command). In order to run machine learning jobs, Spark must be already installed on your machine; then, you can execute Spark in Local mode or on top of a Yarn cluster.
+Once you produce the JAR file (e.g. "camur-0.0.1-SNAPSHOT.jar"), you can execute some JAVA applications using the "java" command, or you can submit the JAR to a Spark environment ("spark-submit" command). In order to run machine learning jobs, Spark must be already installed on your machine; then, you can execute Spark in Local mode or on top of a Yarn cluster. JAVA 8 is required.
 
 ### Output of our experiments ###
 
