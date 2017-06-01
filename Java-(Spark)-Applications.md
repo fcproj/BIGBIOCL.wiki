@@ -23,11 +23,11 @@ Special attention needs to be paid to paths. In a Yarn cluster, if you do not sp
 * `cpg2genes`: local directory in the server submitting the spark-submit job. Support for _hdfs://_ paths.  
 If you rely on the default, the input file must be loaded in HDFS (e.g. `hdfs dfs -put /camur/brca.csv /user/me/input`)
   
-The input dataset must be a CSV file (comma separated): 
+The **input dataset** must be a CSV file (comma separated): 
 * the header is skipped: the algorithm starts from the second row 
 * the first column is skipped (in our data, it contains the code of the tissue)
 * the last column is the category
-* features are Double values in any range
+* features are Double values in any range. If the value is not avialable, the question mark `?` must be used to encode the value.
 
 ##### Some Examples  
 ###### Local Mode  
