@@ -1,4 +1,6 @@
 ## it.cnr.camur.experiments
+Applications in this package rely on Apache Spark MLlib to run machine learning (distributed) algorithms. Please, read the wiki [Spark MLlib naming convention](https://github.com/fcproj/BIGBIOCL/wiki/Spark-MLlib-naming-convention) to understand how MLlib renames input features and which mapping files are needed to run the code.
+
 ### Classifier_Iterat_RandomForest
 One of the pricipal components of BIGBIOCL. It implements a Random Forest classifier adopting the [Camur](http://dmb.iasi.cnr.it/camur.php) approach: an iterative algorithm with feature deletion. It removes all features of previous iterations, storing sub-iterations in a specific folder named after the iteration number. In each sub-iteration folder, the list of extracted features (using the Spark naming convention) in the current iteration and F-measure are provided. In addition, the computed Spark model is provided for each iteration: it can be used to load the model in a Spark client application (e.g. _RandomForestModel.load_ method). The algorithm stops when a minimum F-measure or a maximum number of iterations is reached. The main output is a CSV of features (semicolon-separated) extracted from all iterations: it includes features named after Spark convention, original features' names (CpG dinucleotides), and genes. Global statistics are also provided.  
 
