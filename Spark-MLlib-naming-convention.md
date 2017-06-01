@@ -1,0 +1,7 @@
+When running machine learning algorithms, Spark MLlib assigns new labels to features. In particular, Sparks names features after the label “feature N”, where N is an integer index ranging from 0 to `number_of_features – 1`. This means that a mapping file is needed to assign to a Spark label the original identifier (i.e. the name of the column in the input dataset). 
+
+In [Support Files](https://github.com/fcproj/BIGBIOCL/tree/master/SupportFiles) we provide a set of mapping files, which can be used to replicate our experiments with BRCA, KIRP, and THCA, or as a documentation to build your own files in order to run BIGBIOCL on a different dataset:
+ * cpg2genes.csv: mapping CpG identifiers to genes, computed from TCGA BED file. If your dataset comes from the Illumina Infinium Human DNA Methylation 450 platform, you can use this mapping file as it is.
+ * BRCA_mapping.csv: mapping Spark labels for BRCA features to corresponding CpG identifiers. It is related to the dataset coming from the Illumina Infinium Human DNA Methylation 450 platform.
+ * KIRP_mapping.csv: mapping Spark labels for KIRP features to corresponding CpG identifiers. 
+ * THCA_mapping.csv: mapping Spark labels for THCA features to corresponding CpG identifiers. 
