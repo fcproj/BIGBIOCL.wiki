@@ -26,7 +26,7 @@ If you rely on the default, the input file must be loaded in HDFS (e.g. `hdfs df
 The **input dataset** must be a CSV file (comma separated): 
 * the header is skipped: the algorithm starts from the second row 
 * the first column is skipped (in our data, it contains the code of the tissue)
-* the last column is the category
+* the last column is the category. The application supports `normal `(which is encoded as 0) and `tumoral`, which is encoded as 1. If different categories need to be used, it is important to update the JAVA class `it.cnr.util.LabeledPointManager`, method `prepareLabeledPoints`, to encode used categories with 0 or 1.
 * features are Double values in any range. If the value is not avialable, the question mark `?` must be used to encode the value.
 
 ##### Some Examples  
@@ -59,6 +59,10 @@ In the output directory, at the end of the execution, there are:
 * `forest.txt`: the string of extracted trees
 * a directory, containing the MLlib model, which can be loaded in a MLlib application
 
+##### Some Examples  
+###### Local Mode  
+`spark-submit --class "it.cnr.camur.experiments.Classifier_RandomForest" --conf "spark.driver.memory=30g" --master local[10] $HOME/camur/camur-1.0.0.jar 5 16 10 $HOME/camur/brca.csv $HOME/camur/BRCA_RF1`  
+ 
 ### Classifier_DecisionTree
 
 ### FeatureSelection_ChiSquared_Zero_One
