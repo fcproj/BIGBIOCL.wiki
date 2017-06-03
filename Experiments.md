@@ -15,6 +15,6 @@ Inside the root directory of an experiment there are:
  * **statistics.txt**: application log, with statistics for each iteration.
   
  Inside the directory of an iteration there are:
- * **forest.txt**: the set of trees extracted by the execution of the Random Forest algorithm. Features are labeled after Spark naming convention.
+ * **forest.txt**: the set of trees extracted by the execution of the Random Forest algorithm. Features are labeled after Spark naming convention. Category 0 means `normal`, 1 means `tumoral`. If your input dataset makes use of different categories, it is important to update the JAVA method `it.cnr.util.LabeledPointManager.prepareLabeledPoints` to encode categories with 0 or 1.  
  * **features.txt**: features extracted in this iteration, labeled after Spark naming convention.
  * (not always available) a directory containing the Spark model (which can be loaded using Spark APIs)
