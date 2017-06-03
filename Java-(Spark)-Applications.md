@@ -28,7 +28,9 @@ The **input dataset** must be a CSV file (comma separated):
 * the first column is skipped (in our data, it contains the code of the tissue)
 * the last column is the category. The application supports `normal `(which is encoded as 0) and `tumoral`, which is encoded as 1. If different categories need to be used, it is important to update the JAVA class `it.cnr.util.LabeledPointManager`, method `prepareLabeledPoints`, to encode used categories with 0 or 1.
 * features are Double values in any range. If the value is not avialable, the question mark `?` must be used to encode the value.
-
+  
+The output is described in the [experiments](https://github.com/fcproj/BIGBIOCL/wiki/Experiments) wiki page.
+  
 ##### Some Examples  
 ###### Local Mode  
 `spark-submit --class "it.cnr.camur.experiments.Classifier_Iterat_RandomForest" --conf "spark.driver.memory=18g" --master local[7] ./camur-0.0.1-SNAPSHOT.jar 1000 0.98 5 16 5 ./DNAMeth_MERGED_NOCONTROL_brca.csv ./EXPERIMENT ./features2cpg.csv  ./cpg2genes.csv`  
