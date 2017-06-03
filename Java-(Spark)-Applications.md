@@ -12,7 +12,7 @@ Input parameters are:
 * `maxBins`: random forest parameter
 * `number of trees`: random forest parameter
 * `dataPath`: the input CSV file
-* `output directory path`
+* `output directory path`: directory that contains the result
 * mapping file `features2cpg`: CSV comma separated that maps features named after Spark naming convention to column labels in the original CSV (this file can be created using CSVExtractHeader application). An example is the file <a href="https://github.com/fcproj/BIGBIOCL/tree/master/SupportFiles" target="_blank">BRCA_mapping.csv</a>.
 * mapping file `cpg2genes`: CSV comma separated that maps CpG to genes (this file can be created using MappingGenesCPG application, which requires a BED file). An example is the file <a href="https://github.com/fcproj/BIGBIOCL/tree/master/SupportFiles" target="_blank">cpg2genes.csv</a>.  
  
@@ -42,7 +42,22 @@ The **input dataset** must be a CSV file (comma separated):
 ###### YARN: all input files in HDFS  
 `spark-submit --class "it.cnr.camur.experiments.Classifier_Iterat_RandomForest" --master yarn --deploy-mode cluster --driver-memory 10g --executor-memory 10g --executor-cores 7 --queue default /camur/camur-0.0.1-TEST.jar 100 0.97 5 16 5 hdfs:///user/me/input/kirp.csv /camur/TEST_HADOOP hdfs:///user/me/input/KIRP_mapping.csv hdfs:///user/me/input/cpg2genes.csv ` 
 
-### Classifier_RandomForest
+### Classifier_RandomForest  
+This algorithm applies MLlib random forest to an input dataset with the same on described in the `Classifier_Iterat_RandomForest` section.  
+
+Input parameters are:
+* `maxDepth`: random forest parameter
+* `maxBins`: random forest parameter
+* `number of trees`: random forest parameter
+* `dataPath`: the input CSV file
+* `output directory path`
+* (optional) path to a file with the `list of features to ignore`: this is useful to exclude some features from the computation. Features must be labeled after MLlib naming convention. The file must contain a frature in each line (e.g. a line is `feature 34`)  
+
+In the output directory, at the end of the execution, there are:
+* `features.txt`: a list of features, labeled after MLlib naming convention, extracted from the model
+* `statistics`: log with execution time
+* `forest.txt`: the string of extracted trees
+* a directory, containing the MLlib model, which can be loaded in a MLlib application
 
 ### Classifier_DecisionTree
 
