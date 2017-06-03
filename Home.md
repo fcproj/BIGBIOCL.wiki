@@ -33,12 +33,6 @@ _To Be Added_
 *cat /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/9/features/mergedFeatures.txt /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features/features.txt > /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features/mergedFeatures.txt*
 
 ##### Spark Jobs in Local Mode #####
-* Submit Random Forest job  
-*spark-submit --class "it.cnr.camur.experiments.Classifier_RandomForest" --conf "spark.driver.memory=12g" --master local[7] /home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar 5 16 5 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/11 /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features/mergedFeatures.txt 2>&1 > ./log &*
-
-* Submit Iterative Random Forest job  
-*spark-submit --class "it.cnr.camur.experiments.Classifier_Iterat_RandomForest" --conf "spark.driver.memory=18g" --master local[7] /home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar 1000 0.98 5 16 5 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/17 /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/cpg2genes.csv 2>&1 > ./log &*
-
 * Submit Decision Tree job  
 *spark-submit --class "it.cnr.camur.experiments.Classifier_DecisionTree" --conf "spark.driver.memory=18g" --master local[7] /home/fabrizio/Experiments/JAR/camur-0.0.1-SNAPSHOT.jar 5 16 512 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/11 2>&1 > ./log &*
 
