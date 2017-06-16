@@ -67,7 +67,15 @@ In the output directory, at the end of the execution, there are:
  
 ### Classifier_DecisionTree
 
+##### Some Examples  
+###### Submit Decision Tree job in Local Mode  
+`spark-submit --class "it.cnr.camur.experiments.Classifier_DecisionTree" --conf "spark.driver.memory=18g" --master local[7] /home/fabrizio/Experiments/JAR/camur-1.0.0.jar 5 16 512 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/11`
+
 ### FeatureSelection_ChiSquared_Zero_One
+
+##### Some Examples  
+###### Chi Feature Selection: [0,1] features, as CpG islands   
+`spark-submit --class "it.cnr.camur.experiments.FeatureSelection_ChiSquared_Zero_One" --conf "spark.driver.memory=12g" --master local[7] /home/fabrizio/Experiments/JAR/camur-1.0.0.jar 5 16 false /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/20 /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/cpg2genes.csv`
 
 ## it.cnr.camur.support
 ### LoadModel
@@ -86,6 +94,10 @@ The application requires 3 command line arguments:
 The output is composed of two text files:
 * a list of features named after MLlib naming convention
 * a list of features using the original feature labels (e.g. CpG dinuclotides)
+  
+##### Some Examples  
+###### Translate Spark model to tree string   
+`java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/camur-1.0.0.jar:/usr/local/spark-2.1.0-bin-hadoop2.7/jars/\*" it.cnr.camur.support.TranslateRFModel /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/forest.txt /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features`  
 
 ### TranslateListFeatures2genes
 Produce a CSV file mapping "MLlib feature number, original feature name, gene name".  The input is:
@@ -97,6 +109,11 @@ Produce a CSV file mapping "MLlib feature number, original feature name, gene na
 ## it.cnr.camur.data_preparation
 ### ExtractNFeatures
 Extract first N features from CSV (comma separated). It adds the first and the last column. The header is maintained.
+  
+##### Some Examples  
+###### Extract first N columns, plus first and last 
+`java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/camur-1.0.0.jar" it.cnr.camur.data_preparation.ExtractNFeatures 10 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/DNAMeth_first10.csv`  
+  
 ### CSVExtractHeader
 It allows two things: (1) Produce a CSV file mapping Spark MLlib feature labels to original feature labels, and (2) Extract in a TEXT file the first column of features (the second column of the input CSV file) (Spark is required)
 ### MappingGenesCPG
