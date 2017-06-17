@@ -6,7 +6,7 @@ The preparation process to run this kind of expriments is usually the following 
 3. Create the mapping file that links featured named after Spark MLlib convention to input feature names (you can use the JAVA application `com.github.fcproj.bigbiocl.data_preparation.CSVExtractHeader`)
 4. Run your experiment!
   
-In this [project](https://github.com/fcproj/BIGBIOCL/tree/master/Experiments) we provide a set of results of our experiments. Each directory refers to a specific experiment, and its encoded name can give an idea of what is the experiment for; for instance, `BRCA_IRF_18` refers to the experiment number 18 of application of Iterative Random Forest to the Breast Cancer Dataset running Spark in local mode, while `BRCA_IRF_18_HADOOP` refers to the same experiment on a Hadoop cluster. Additional details about the settings of the experiment are provided in its directory. 
+In this [project](https://github.com/fcproj/BIGBIOCL/tree/master/Experiments) we provide a set of results of our experiments. Each directory refers to a specific experiment, and its encoded name can give an idea of what is the experiment for; for instance, `BRCA_IRF_18` refers to the experiment number 18 of application of Iterative Random Forest to the Breast Cancer Dataset running Spark in local mode, while `BRCA_IRF_18_HADOOP` refers to the same experiment on a Hadoop cluster. Additional details about the settings of an experiment are provided in its directory. 
   
 Inside the root directory of an experiment there are:  
  * A set of sub-directories. Each sub directory represents a specific iteration and it is named after the iteration number, starting from 0.
