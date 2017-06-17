@@ -1,4 +1,4 @@
-## it.cnr.camur.experiments
+## com.github.fcproj.bigbiocl.experiments
 Applications in this package rely on Apache Spark MLlib to run machine learning (distributed) algorithms. Please, read the wiki [Spark MLlib naming convention](https://github.com/fcproj/BIGBIOCL/wiki/Spark-MLlib-naming-convention) to understand how MLlib renames input features and which mapping files are needed to run the code.
 
 ### Classifier_Iterat_RandomForest
@@ -33,16 +33,16 @@ The output is described in the [experiments](https://github.com/fcproj/BIGBIOCL/
   
 ##### Some Examples  
 ###### Local Mode  
-`spark-submit --class "it.cnr.camur.experiments.Classifier_Iterat_RandomForest" --conf "spark.driver.memory=18g" --master local[7] ./camur-0.0.1-SNAPSHOT.jar 1000 0.98 5 16 5 ./DNAMeth_MERGED_NOCONTROL_brca.csv ./EXPERIMENT ./features2cpg.csv  ./cpg2genes.csv`  
+`spark-submit --class "com.github.fcproj.bigbiocl.experiments.Classifier_Iterat_RandomForest" --conf "spark.driver.memory=18g" --master local[7] ./bigbiocl-1.0.0.jar 1000 0.98 5 16 5 ./DNAMeth_MERGED_NOCONTROL_brca.csv ./EXPERIMENT ./features2cpg.csv  ./cpg2genes.csv`  
   
 ###### YARN: all defaults  
-`spark-submit --class "it.cnr.camur.experiments.Classifier_Iterat_RandomForest" --master yarn --deploy-mode cluster --driver-memory 10g --executor-memory 10g --executor-cores 7 --queue default /camur/camur-0.0.1-TEST.jar 100 0.97 5 16 5 /user/me/input/kirp.csv /camur/TEST_HADOOP /camur/KIRP_mapping.csv /camur/cpg2genes.csv`  
+`spark-submit --class "com.github.fcproj.bigbiocl.experiments.Classifier_Iterat_RandomForest" --master yarn --deploy-mode cluster --driver-memory 10g --executor-memory 10g --executor-cores 7 --queue default /camur/bigbiocl-1.0.0.jar 100 0.97 5 16 5 /user/me/input/kirp.csv /camur/TEST_HADOOP /camur/KIRP_mapping.csv /camur/cpg2genes.csv`  
   
 ###### YARN: input file in local FS  
-`spark-submit --class "it.cnr.camur.experiments.Classifier_Iterat_RandomForest" --master yarn --deploy-mode cluster  --driver-memory 10g --executor-memory 10g --executor-cores 7 --queue default /camur/camur-0.0.1-TEST.jar 100 0.97 5 16 5 file:///camur/kirp.csv /camur/TEST_HADOOP /camur/KIRP_mapping.csv /camur/cpg2genes.csv`  
+`spark-submit --class "com.github.fcproj.bigbiocl.experiments.Classifier_Iterat_RandomForest" --master yarn --deploy-mode cluster  --driver-memory 10g --executor-memory 10g --executor-cores 7 --queue default /camur/bigbiocl-1.0.0.jar 100 0.97 5 16 5 file:///camur/kirp.csv /camur/TEST_HADOOP /camur/KIRP_mapping.csv /camur/cpg2genes.csv`  
   
 ###### YARN: all input files in HDFS  
-`spark-submit --class "it.cnr.camur.experiments.Classifier_Iterat_RandomForest" --master yarn --deploy-mode cluster --driver-memory 10g --executor-memory 10g --executor-cores 7 --queue default /camur/camur-0.0.1-TEST.jar 100 0.97 5 16 5 hdfs:///user/me/input/kirp.csv /camur/TEST_HADOOP hdfs:///user/me/input/KIRP_mapping.csv hdfs:///user/me/input/cpg2genes.csv ` 
+`spark-submit --class "com.github.fcproj.bigbiocl.experiments.Classifier_Iterat_RandomForest" --master yarn --deploy-mode cluster --driver-memory 10g --executor-memory 10g --executor-cores 7 --queue default /camur/bigbiocl-1.0.0.jar 100 0.97 5 16 5 hdfs:///user/me/input/kirp.csv /camur/TEST_HADOOP hdfs:///user/me/input/KIRP_mapping.csv hdfs:///user/me/input/cpg2genes.csv ` 
 
 ### Classifier_RandomForest  
 This algorithm applies MLlib random forest to an input dataset with the same on described in the `Classifier_Iterat_RandomForest` section.  
@@ -63,21 +63,21 @@ In the output directory, at the end of the execution, there are:
 
 ##### Some Examples  
 ###### Local Mode  
-`spark-submit --class "it.cnr.camur.experiments.Classifier_RandomForest" --conf "spark.driver.memory=30g" --master local[10] $HOME/camur/camur-1.0.0.jar 5 16 10 $HOME/camur/brca.csv $HOME/camur/BRCA_RF1`  
+`spark-submit --class "com.github.fcproj.bigbiocl.experiments.Classifier_RandomForest" --conf "spark.driver.memory=30g" --master local[10] $HOME/camur/bigbiocl-1.0.0.jar 5 16 10 $HOME/camur/brca.csv $HOME/camur/BRCA_RF1`  
  
 ### Classifier_DecisionTree
 
 ##### Some Examples  
 ###### Submit Decision Tree job in Local Mode  
-`spark-submit --class "it.cnr.camur.experiments.Classifier_DecisionTree" --conf "spark.driver.memory=18g" --master local[7] /home/fabrizio/Experiments/JAR/camur-1.0.0.jar 5 16 512 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/11`
+`spark-submit --class "com.github.fcproj.bigbiocl.experiments.Classifier_DecisionTree" --conf "spark.driver.memory=18g" --master local[7] /home/fabrizio/Experiments/JAR/bigbiocl-1.0.0.jar 5 16 512 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/11`
 
 ### FeatureSelection_ChiSquared_Zero_One
 
 ##### Some Examples  
 ###### Chi Feature Selection: [0,1] features, as CpG islands   
-`spark-submit --class "it.cnr.camur.experiments.FeatureSelection_ChiSquared_Zero_One" --conf "spark.driver.memory=12g" --master local[7] /home/fabrizio/Experiments/JAR/camur-1.0.0.jar 5 16 false /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/20 /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/cpg2genes.csv`
+`spark-submit --class "com.github.fcproj.bigbiocl.experiments.FeatureSelection_ChiSquared_Zero_One" --conf "spark.driver.memory=12g" --master local[7] /home/fabrizio/Experiments/JAR/bigbiocl-1.0.0.jar 5 16 false /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/20 /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/cpg2genes.csv`
 
-## it.cnr.camur.support
+## com.github.fcproj.bigbiocl.support
 ### LoadModel
 Load a MLlib decision tree or a random forest model and write its debug string to a file. It requires Spark already installed on the machine: it uses Spark in local mode, 1 core. Input parameters are:
 * the directory containing the Spark model (decision tree or random forest)
@@ -97,7 +97,7 @@ The output is composed of two text files:
   
 ##### Some Examples  
 ###### Translate Spark model to tree string   
-`java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/camur-1.0.0.jar:/usr/local/spark-2.1.0-bin-hadoop2.7/jars/\*" it.cnr.camur.support.TranslateRFModel /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/forest.txt /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features`  
+`java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/bigbiocl-1.0.0.jar:/usr/local/spark-2.1.0-bin-hadoop2.7/jars/\*" com.github.fcproj.bigbiocl.support.TranslateRFModel /home/fabrizio/Experiments/DNAMeth/features2cpg.csv /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/forest.txt /home/fabrizio/Experiments/DNAMeth/EXPERIMENTS/10/features`  
 
 ### TranslateListFeatures2genes
 Produce a CSV file mapping "MLlib feature number, original feature name, gene name".  The input is:
@@ -106,17 +106,15 @@ Produce a CSV file mapping "MLlib feature number, original feature name, gene na
 * TXT file containing the list of MLlib features names, one per line (e.g. obtained using the **LoadModel** application)
 * separator for the output CSV file (e.g. _;_ or _,_)
 
-## it.cnr.camur.data_preparation
+## com.github.fcproj.bigbiocl.data_preparation
 ### ExtractNFeatures
 Extract first N features from CSV (comma separated). It adds the first and the last column. The header is maintained.
   
 ##### Some Examples  
 ###### Extract first N columns, plus first and last 
-`java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/camur-1.0.0.jar" it.cnr.camur.data_preparation.ExtractNFeatures 10 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/DNAMeth_first10.csv`  
+`java -Xmx4096m -cp "/home/fabrizio/Experiments/JAR/bigbiocl-1.0.0.jar" com.github.fcproj.bigbiocl.data_preparation.ExtractNFeatures 10 /home/fabrizio/Experiments/DNAMeth/DNAMeth_MERGED_NOCONTROL_brca.csv /home/fabrizio/Experiments/DNAMeth/DNAMeth_first10.csv`  
   
 ### CSVExtractHeader
 It allows two things: (1) Produce a CSV file mapping Spark MLlib feature labels to original feature labels, and (2) Extract in a TEXT file the first column of features (the second column of the input CSV file) (Spark is required)
 ### MappingGenesCPG
 Produce a CSV (comma separated) mapping CpGs to Genes.
-
-
