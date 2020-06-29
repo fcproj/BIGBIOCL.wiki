@@ -1,6 +1,8 @@
 In this page we focus on the execution of the main BIGBIOCL algorithm, i.e. the iterative random forest with feature deletion. The algorithm is implemented by the JAVA class `Classifier_Iterat_RandomForest` and it is documented in the [Java (Spark) Applications](https://github.com/fcproj/BIGBIOCL/wiki/Java-(Spark)-Applications) wiki page.  
 
-The preparation process to run this kind of expriments is usually the following one:
+The INPUT of our experiments is the TCGA (The Cancer Genome Atlas) data available at The Genomic Data Commons data sharing platform (https://gdc.nci.nih.gov/).
+
+The preparation process to run this kind of experiments is usually the following one:
 1. Prepare the input CSV file as explained in the [Java (Spark) Applications](https://github.com/fcproj/BIGBIOCL/wiki/Java-(Spark)-Applications) wiki page. In our experiments we have filtered out control cases, so only "tumoral" and "normal" categories are available. 
 2. Create the mapping file that links CpG sites to genes
 3. Create the mapping file that links featured named after Spark MLlib convention to input feature names (you can use the JAVA application `com.github.fcproj.bigbiocl.data_preparation.CSVExtractHeader`)
